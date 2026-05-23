@@ -1,0 +1,23 @@
+{
+  "name": "caf-kendo-docs",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.0",
+    "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/vue": "4",
+    "astro": "^4.16.0",
+    "tailwindcss": "^3.4.0",
+    "vue": "^3.5.34"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.0"
+  }
+}

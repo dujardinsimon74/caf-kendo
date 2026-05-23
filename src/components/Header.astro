@@ -1,0 +1,83 @@
+---
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-brand">
+      <span class="header-kanji font-jp">剣</span>
+      <div class="header-text">
+        <span class="header-title">CAF Kendo — Documentation</span>
+        <span class="header-subtitle section-label">Certificat d'Aptitude à la Formation</span>
+      </div>
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(240, 235, 224, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(172, 152, 120, 0.25);
+    box-shadow: 0 1px 12px rgba(80, 60, 38, 0.07);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .header-kanji {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--clr-p);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    transition: transform 0.2s ease;
+  }
+
+  .header-brand:hover .header-kanji {
+    transform: scale(1.1);
+  }
+
+  .header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .header-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .header-subtitle {
+    color: var(--ink-faint);
+  }
+
+  @media (max-width: 480px) {
+    .header-title {
+      font-size: 0.82rem;
+    }
+    .header-subtitle {
+      display: none;
+    }
+  }
+</style>

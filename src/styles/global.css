@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables – Palette jardin zen clair (identique à quiz-lexique-kendo) ── */
+:root {
+  --sand:          #f0ebe0;
+  --sand-light:    #f8f4ee;
+  --card-bg:       rgba(255, 252, 248, 0.90);
+  --card-border:   rgba(172, 152, 120, 0.20);
+  --card-shadow:   rgba(80, 60, 38, 0.09);
+  --ink:           #261e16;
+  --ink-mid:       #4a3c30;
+  --ink-faint:     #6a5a48;
+  --red:           #7c3328;
+  --red-bg:        rgba(124, 51, 40, 0.08);
+  --red-border:    rgba(124, 51, 40, 0.28);
+  --clr-p:         #7c3328;
+  --clr-p-light:   #8b3a2a;
+  --clr-p-lighter: #9c4232;
+  --clr-p-rgb:     124, 51, 40;
+  --green:         #2e5e38;
+  --green-bg:      rgba(46, 94, 56, 0.10);
+  --green-border:  rgba(46, 94, 56, 0.35);
+}
+
+/* ── Base ── */
+html { background-color: var(--sand); }
+
+body {
+  color: var(--ink);
+  font-family: 'Shippori Mincho B1', 'Noto Serif JP', serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--sand);
+  min-height: 100vh;
+}
+
+.font-jp {
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* ── Carte papier de riz ── */
+.glass {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 2px 24px var(--card-shadow), 0 1px 4px rgba(80,60,38,0.05);
+}
+
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #5a4a3a;
+}
+
+.divider-red {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--clr-p-rgb), 0.35), transparent);
+}
+
+/* ── Animations ── */
+.animate-fade-in {
+  animation: fadeUp 0.38s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Prose markdown ── */
+.prose-kendo {
+  color: var(--ink);
+  line-height: 1.8;
+}
+.prose-kendo h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.prose-kendo h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-p);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(var(--clr-p-rgb), 0.18);
+  letter-spacing: 0.04em;
+}
+.prose-kendo h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-mid);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.prose-kendo p {
+  margin-bottom: 1rem;
+  font-size: 0.92rem;
+}
+.prose-kendo ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+}
+.prose-kendo ul li {
+  padding-left: 1.2rem;
+  position: relative;
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+}
+.prose-kendo ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--clr-p);
+  font-weight: 700;
+}
+.prose-kendo ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.prose-kendo ol li {
+  margin-bottom: 0.35rem;
+  font-size: 0.92rem;
+}
+.prose-kendo strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+.prose-kendo em {
+  font-style: italic;
+  color: var(--ink-mid);
+}
+.prose-kendo hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--clr-p-rgb), 0.2), transparent);
+  margin: 2rem 0;
+}
+.prose-kendo table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.prose-kendo th {
+  background: rgba(var(--clr-p-rgb), 0.07);
+  color: var(--clr-p);
+  font-weight: 700;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(var(--clr-p-rgb), 0.15);
+  text-align: left;
+}
+.prose-kendo td {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(172, 152, 120, 0.2);
+  vertical-align: top;
+}
+.prose-kendo tr:nth-child(even) td {
+  background: rgba(172, 152, 120, 0.05);
+}
+.prose-kendo blockquote {
+  border-left: 3px solid rgba(var(--clr-p-rgb), 0.4);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  background: rgba(var(--clr-p-rgb), 0.04);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--ink-mid);
+  font-style: italic;
+}
+.prose-kendo code {
+  font-family: monospace;
+  background: rgba(172, 152, 120, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+}

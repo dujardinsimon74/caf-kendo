@@ -1,0 +1,171 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  category: string;
+  categoryLabel: string;
+  kanji?: string;
+}
+
+const { title, category, categoryLabel, kanji } = Astro.props;
+---
+
+<BaseLayout title={title}>
+  <div class="doc-page">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <div class="breadcrumb-inner">
+        <a href="/" class="crumb">Accueil</a>
+        <span class="crumb-sep">›</span>
+        <a href={`/categorie/${category}`} class="crumb">{categoryLabel}</a>
+        <span class="crumb-sep">›</span>
+        <span class="crumb crumb-current">{title}</span>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="doc-hero">
+      <div class="doc-hero-inner">
+        {kanji && <div class="hero-kanji font-jp animate-fade-in">{kanji}</div>}
+        <div class="hero-text animate-fade-in">
+          <span class="section-label" style="color: var(--clr-p);">{categoryLabel}</span>
+          <h1 class="hero-title">{title}</h1>
+        </div>
+      </div>
+      <div class="divider-red" style="margin-top: 1.5rem;"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="doc-content-wrap">
+      <article class="doc-content glass prose-kendo">
+        <slot />
+      </article>
+
+      <!-- Back link -->
+      <div class="doc-back">
+        <a href={`/categorie/${category}`} class="back-link">
+          ← Retour à {categoryLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .doc-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+
+  .breadcrumb {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(172, 152, 120, 0.15);
+    margin-bottom: 0;
+  }
+
+  .breadcrumb-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .crumb {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .crumb:hover {
+    color: var(--clr-p);
+  }
+
+  .crumb-current {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .crumb-sep {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    opacity: 0.5;
+  }
+
+  .doc-hero {
+    padding: 2rem 0 0;
+  }
+
+  .doc-hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .hero-kanji {
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--clr-p);
+    opacity: 0.18;
+    line-height: 1;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .doc-content-wrap {
+    margin-top: 2rem;
+  }
+
+  .doc-content {
+    padding: 2rem 2.25rem;
+    border-radius: 1rem;
+  }
+
+  .doc-back {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .back-link {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba(172, 152, 120, 0.3);
+    border-radius: 2rem;
+    transition: color 0.15s, border-color 0.15s;
+  }
+
+  .back-link:hover {
+    color: var(--clr-p);
+    border-color: rgba(124, 51, 40, 0.3);
+  }
+
+  @media (max-width: 600px) {
+    .doc-content {
+      padding: 1.25rem 1rem;
+    }
+    .hero-kanji {
+      font-size: 3.5rem;
+    }
+    .hero-title {
+      font-size: 1.3rem;
+    }
+  }
+</style>

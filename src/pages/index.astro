@@ -1,0 +1,194 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryCard from "../components/CategoryCard.astro";
+
+const allDocs = await getCollection("docs");
+
+const categories = [
+    {
+        id: "caf",
+        label: "CAF",
+        kanji: "段",
+        description: "Programme de formation CAF",
+    },
+    {
+        id: "histoire",
+        label: "Histoire & Origines",
+        kanji: "史",
+        description: "L'histoire et les origines du Kendo",
+    },
+    {
+        id: "pedagogie",
+        label: "Pédagogie",
+        kanji: "教",
+        description: "Les fondamentaux de la pédagogie",
+    },
+    {
+        id: "enseignement",
+        label: "Enseignement",
+        kanji: "導",
+        description: "Méthodes et outils d'enseignement",
+    },
+    {
+        id: "reglementation",
+        label: "Réglementation",
+        kanji: "則",
+        description: "Règles et sécurité",
+    },
+    {
+        id: "lexique",
+        label: "Lexique",
+        kanji: "語",
+        description: "Vocabulaire japonais-français",
+    },
+];
+
+const countByCategory = (catId: string) =>
+    allDocs.filter((d) => d.data.category === catId).length;
+---
+
+<BaseLayout title="Accueil">
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-kanji-bg font-jp" aria-hidden="true">剣道</div>
+            <div class="hero-content animate-fade-in">
+                <span
+                    class="section-label"
+                    style="color: var(--clr-p); margin-bottom: 0.5rem; display: block;"
+                >
+                    FFJDA · CNKDR
+                </span>
+                <h1 class="hero-title">CAF Kendo</h1>
+                <p class="hero-subtitle">Documentation pédagogique</p>
+                <p class="hero-desc">
+                    Ressources complètes pour le Certificat d'Animateur Fédéral
+                    — Kendo et Disciplines Rattachées
+                </p>
+            </div>
+        </div>
+        <div class="divider-red hero-divider"></div>
+    </section>
+
+    <!-- Categories grid -->
+    <section class="categories-section">
+        <div class="section-inner">
+            <h2 class="section-heading">
+                <span class="section-label">Modules</span>
+                <span>Documentation par thème</span>
+            </h2>
+            <div class="categories-grid">
+                {
+                    categories.map((cat) => (
+                        <CategoryCard
+                            category={cat.id}
+                            categoryLabel={cat.label}
+                            kanji={cat.kanji}
+                            count={countByCategory(cat.id)}
+                            description={cat.description}
+                            href={`/categorie/${cat.id}`}
+                        />
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    .hero {
+        padding: 3.5rem 1.5rem 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-inner {
+        position: relative;
+    }
+
+    .hero-kanji-bg {
+        position: absolute;
+        right: -1rem;
+        top: -1rem;
+        font-size: 10rem;
+        font-weight: 900;
+        color: var(--clr-p);
+        opacity: 0.055;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .hero-content {
+        position: relative;
+        max-width: 500px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--ink);
+        margin: 0 0 0.3rem 0;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--clr-p);
+        margin: 0 0 0.75rem 0;
+        letter-spacing: 0.04em;
+    }
+
+    .hero-desc {
+        font-size: 0.88rem;
+        color: var(--ink-faint);
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .hero-divider {
+        margin-top: 2.5rem;
+    }
+
+    .categories-section {
+        padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .section-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .section-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        margin-bottom: 1.75rem;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+        .hero-title {
+            font-size: 2.2rem;
+        }
+        .hero-kanji-bg {
+            font-size: 7rem;
+        }
+        .categories-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
